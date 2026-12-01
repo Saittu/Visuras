@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Visura.API/Visura.API.csproj" />
+  <Project Path="Visura.Application/Visura.Application.csproj" />
+  <Project Path="Visura.Domain/Visura.Domain.csproj" />
+  <Project Path="Visura.infrastructure/Visura.infrastructure.csproj" />
+</Solution>
