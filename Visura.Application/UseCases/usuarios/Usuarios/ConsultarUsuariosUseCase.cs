@@ -6,11 +6,11 @@ using Visura.Application.Interfaces;
 
 namespace Visura.Application.UseCases.usuarios.ListarUsuarios
 {
-    public class ListarUsuariosUseCase
+    public class ConsultarUsuariosUseCase
     {
         private readonly IUsuarioRepository _repository;
 
-        public ListarUsuariosUseCase(IUsuarioRepository repository)
+        public ConsultarUsuariosUseCase(IUsuarioRepository repository)
         {
             _repository = repository;
         }
@@ -26,6 +26,23 @@ namespace Visura.Application.UseCases.usuarios.ListarUsuarios
                 NomeUsuario = u.NomeUsuario,
                 Email = u.Email
             }).ToList();
+        }
+
+
+        public async Task<UsuarioDTO> ConsultarUsuarioAsync(Guid id)
+        {
+            var usuario = await _repository.ObterUsuario(id);
+
+            if (usuario == null)
+                return null;
+
+            return new UsuarioDTO
+            {
+                Id = usuario.Id,
+                Nome = usuario.Nome,
+                NomeUsuario = usuario.NomeUsuario,
+                Email = usuario.Email
+            };
         }
 
     }
