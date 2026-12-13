@@ -4,7 +4,7 @@ using System.Text;
 using Visura.Application.DTOs;
 using Visura.Application.Interfaces;
 
-namespace Visura.Application.UseCases.usuarios.ListarUsuarios
+namespace Visura.Application.UseCases.usuarios
 {
     public class ConsultarUsuariosUseCase
     {

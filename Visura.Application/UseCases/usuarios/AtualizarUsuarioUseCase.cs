@@ -5,7 +5,7 @@ using Visura.Application.DTOs;
 using Visura.Application.Interfaces;
 using Visura.Domain.Entities;
 
-namespace Visura.Application.UseCases.usuarios.Usuarios
+namespace Visura.Application.UseCases.usuarios
 {
     public class AtualizarUsuarioUseCase
     {
@@ -20,19 +20,18 @@ namespace Visura.Application.UseCases.usuarios.Usuarios
         {
             var usuario = new Usuario
             {
-                Id = id,
                 NomeUsuario = usuarioDTO.NomeUsuario,
                 Nome = usuarioDTO.Nome,
                 Email = usuarioDTO.Email,
-                SenhaHash = usuarioDTO.Senha
             };
+
             var updatedUsuario = await _repository.AtualizarUsuarioAsync(id, usuario);
+
             return new UsuarioCriacaoDTO
             {
                 NomeUsuario = updatedUsuario.NomeUsuario,
                 Nome = updatedUsuario.Nome,
                 Email = updatedUsuario.Email,
-                Senha = updatedUsuario.SenhaHash
             };
         }
     }

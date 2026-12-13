@@ -1,0 +1,12 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Visura.Application.DTOs
+{
+    public class LoginRequestDTO
+    {
+        public string Email { get; set; }
+        public string Senha { get; set; }
+    }
+}

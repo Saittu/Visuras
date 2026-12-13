@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Visura.Application.DTOs;
 using Visura.Application.Interfaces;
 using Visura.Domain.Entities;
 using Visura.infrastructure.Persistence.Context;
@@ -33,9 +34,6 @@ namespace Visura.infrastructure.Persistence.Repositories
 
             if (usuario == null)
                 return null;
-
-
-
 
             _context.SaveChangesAsync();
 
@@ -76,6 +74,23 @@ namespace Visura.infrastructure.Persistence.Repositories
 
             _context.Usuarios.Remove(usuarioEvento);
             _context.SaveChangesAsync();
+        }
+
+        public void AtualizarSenha(Guid id, UsuarioSenhaDTO usuarioSenhaDTO)
+        {
+            var usuario = _context.Usuarios.FirstOrDefault(u => u.Id == id);
+
+            if (usuario == null)
+                return;
+
+            usuario.SenhaHash = usuarioSenhaDTO.NovaSenha;
+
+            _context.SaveChangesAsync();
+        }
+
+        public Task<Usuario> BuscarEmail(string email)
+        {
+            return _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email.Trim());
         }
     }
 }

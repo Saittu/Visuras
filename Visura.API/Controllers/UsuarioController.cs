@@ -1,12 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using Visura.Application.DTOs;
-using Visura.Application.UseCases.usuarios.ListarUsuarios;
-using Visura.Application.UseCases.usuarios.Usuarios;
+using Visura.Application.UseCases.Auth;
+using Visura.Application.UseCases.usuarios;
+using Visura.Domain.Entities;
 
 namespace Visura.API.Controllers
 {
 
     [ApiController]
+    [Authorize]
     [Route("api/[controller]")]
     public class UsuarioController : ControllerBase
     {
@@ -15,12 +19,23 @@ namespace Visura.API.Controllers
         private readonly AtualizarUsuarioUseCase _atualizarUsuarioUseCase;
         private readonly DeleteUseCase _deleteUseCase;
 
-        public UsuarioController(ConsultarUsuariosUseCase consultarUsuariosUseCase, CriarUsuarioUseCase criarUsuarioUseCase, AtualizarUsuarioUseCase atualizarUsuarioUseCase, DeleteUseCase deleteUseCase)
+        private readonly LoginUseCase _loginUseCase;
+
+        private readonly AtualizarSenhaUseCase _atualizarSenhaUseCase;
+                    
+        public UsuarioController(ConsultarUsuariosUseCase consultarUsuariosUseCase, 
+                                 CriarUsuarioUseCase criarUsuarioUseCase, 
+                                 AtualizarUsuarioUseCase atualizarUsuarioUseCase, 
+                                 DeleteUseCase deleteUseCase,
+                                 AtualizarSenhaUseCase atualizarSenhaUseCase,
+                                 LoginUseCase loginUseCase)
         {
             _consultarUsuariosUseCase = consultarUsuariosUseCase;
             _criarUsuarioUseCase = criarUsuarioUseCase;
             _atualizarUsuarioUseCase = atualizarUsuarioUseCase;
             _deleteUseCase = deleteUseCase;
+            _atualizarSenhaUseCase = atualizarSenhaUseCase;
+            _loginUseCase = loginUseCase;
         }
 
         [HttpGet]
@@ -60,6 +75,32 @@ namespace Visura.API.Controllers
         {
             _deleteUseCase.DeleteUsuario(id);
             return NoContent();
+        }
+
+        [Authorize]
+        [HttpPatch("senha")]
+        public async Task<IActionResult> UpdatePassword([FromBody] UsuarioSenhaDTO usuarioSenhaDTO)
+        {
+            var usuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (usuarioId == null)
+                return Unauthorized();
+
+            await _atualizarSenhaUseCase.AtualizarSenhaAsync(Guid.Parse(usuarioId), usuarioSenhaDTO);
+
+            return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("/login")]
+        public async Task<IActionResult> GetUser([FromBody] LoginRequestDTO loginDTO)
+        {
+            var usuarios = await _loginUseCase.Login(loginDTO);
+
+            if (usuarios == null)
+                return NotFound();
+
+            return Ok(usuarios);
         }
 
     }

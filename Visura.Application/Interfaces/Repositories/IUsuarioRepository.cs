@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Visura.Application.DTOs;
 using Visura.Domain.Entities;
 
 namespace Visura.Application.Interfaces
@@ -15,8 +16,10 @@ namespace Visura.Application.Interfaces
 
         public Task<Usuario> AtualizarUsuarioAsync(Guid id,Usuario usuario);
 
-        public Task<Usuario> AtualizarSenha(Guid id);
+        public void AtualizarSenha(Guid id, UsuarioSenhaDTO usuarioSenhaDTO);
 
         public void DeletarUsuarioAsync(Guid id);
+
+        public Task<Usuario> BuscarEmail(string email);
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Visura.Application.Interfaces;
 
-namespace Visura.Application.UseCases.usuarios.Usuarios
+namespace Visura.Application.UseCases.usuarios
 {
     public class DeleteUseCase
     {
