@@ -19,24 +19,31 @@ namespace Visura.Application.UseCases.usuarios
             _passwordHasher = passwordHasher;
         }
 
-        public async Task<UsuarioCriacaoDTO> CriarUsuario(UsuarioCriacaoDTO usuarioDTO) 
-        { 
+        public async Task<UsuarioDTO> CriarUsuario(UsuarioCriacaoDTO usuarioDTO)
+        {
+            var usuarioExistente = await _repository.BuscarEmail(usuarioDTO.Email);
+
+            if (usuarioExistente != null)
+                throw new InvalidOperationException("E-mail já cadastrado.");
+
             var senhaHash = _passwordHasher.Hash(usuarioDTO.Senha);
 
             var usuario = new Usuario
             {
                 NomeUsuario = usuarioDTO.NomeUsuario,
                 Nome = usuarioDTO.Nome,
-                Email = usuarioDTO.Email,
+                Email = usuarioDTO.Email.Trim().ToLowerInvariant(),
                 SenhaHash = senhaHash
             };
 
             var createdUsuario = await _repository.CriarUsuarioAsync(usuario);
-            return new UsuarioCriacaoDTO
+
+            return new UsuarioDTO
             {
+                Id = createdUsuario.Id,
                 NomeUsuario = createdUsuario.NomeUsuario,
                 Nome = createdUsuario.Nome,
-                Email = createdUsuario.Email,
+                Email = createdUsuario.Email
             };
         }
     }

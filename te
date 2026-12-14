@@ -1,0 +1,23 @@
+[33mcommit 02018b8935dda9517d4bb58180c75cf82256d066[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Jean Antonio <jeanants@icloud.com>
+Date:   Sun Dec 13 02:34:07 2026 -0300
+
+    feature: CRUD para usuários completo; Adicionado JWT; Criptografia de senha; Necessário lapidar classes e retirar objetos que não serão utilizados;
+
+[33mcommit 74ff1769cbe1ed116b033895ae81c73b21d8a9bb[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Jean Antonio <jeanants@icloud.com>
+Date:   Thu Dec 10 00:25:59 2026 -0300
+
+    feature: Implmentando rotina usuário
+
+[33mcommit 238c0e14b4abf29663c2f1af366010a62d7ab95e[m
+Author: Jean Antonio <jeanants@icloud.com>
+Date:   Mon Nov 30 23:34:38 2026 -0300
+
+    fix: Ajuste ambientes
+
+[33mcommit 42cd36ad23159a492fd52a7289508c94f2fe9509[m
+Author: Jean Antonio <jeanants@icloud.com>
+Date:   Mon Nov 30 23:27:21 2026 -0300
+
+    Initial commit

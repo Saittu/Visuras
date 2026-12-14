@@ -38,12 +38,6 @@ namespace Visura.API.Controllers
             _loginUseCase = loginUseCase;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAllUsers()
-        {
-            var usuarios = await _consultarUsuariosUseCase.ExecutarAsync();
-            return Ok(usuarios);
-        }
 
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetUserById([FromRoute] Guid id)
@@ -60,14 +54,14 @@ namespace Visura.API.Controllers
         public async Task<IActionResult> CreatedUser([FromBody] UsuarioCriacaoDTO usuarioDTO)
         {
             var criarUsuario = await _criarUsuarioUseCase.CriarUsuario(usuarioDTO);
-            return CreatedAtAction(nameof(GetAllUsers), new { id = criarUsuario.NomeUsuario }, criarUsuario);
+            return Created();
         }
 
         [HttpPatch("{id:guid}")]
         public async Task<IActionResult> Update([FromRoute] Guid id ,[FromBody]UsuarioCriacaoDTO usuarioDTO)
         {
             var atualizarUsuario = await _atualizarUsuarioUseCase.AtualizarUsuarioAsync(id, usuarioDTO);
-            return CreatedAtAction(nameof(GetAllUsers), new { id = atualizarUsuario.NomeUsuario }, atualizarUsuario);
+            return Ok();
         }
 
         [HttpDelete("{id:guid}")]

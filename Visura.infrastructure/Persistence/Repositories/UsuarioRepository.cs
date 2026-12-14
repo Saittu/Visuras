@@ -1,7 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Visura.Application.DTOs;
 using Visura.Application.Interfaces;
 using Visura.Domain.Entities;
@@ -18,30 +15,15 @@ namespace Visura.infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task<List<Usuario>> ObterTodosAsync()
+        public async Task<Usuario> ObterUsuario(Guid id)
         {
-            return await _context.Usuarios.AsNoTracking().ToListAsync();
-        }
 
-        public Task<Usuario> ObterUsuario(Guid id)
-        {
-            return _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
-        }
-
-        public Task<Usuario> AtualizarSenha(Guid id)
-        {
-            var usuario = _context.Usuarios.FirstOrDefault(u => u.Id == id);
-
-            if (usuario == null)
-                return null;
-
-            _context.SaveChangesAsync();
-
-            return Task.FromResult(usuario);
+            return await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
         }
 
         public async Task<Usuario> CriarUsuarioAsync(Usuario usuario)
         {
+
             _context.Usuarios.Add(usuario);
 
             await _context.SaveChangesAsync();
@@ -51,7 +33,7 @@ namespace Visura.infrastructure.Persistence.Repositories
 
         public async Task<Usuario> AtualizarUsuarioAsync(Guid id, Usuario usuario)
         {
-            var usuarioEvento = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
+            var usuarioEvento = await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
 
             if (usuarioEvento == null)
                 return null;
@@ -62,35 +44,43 @@ namespace Visura.infrastructure.Persistence.Repositories
 
             await _context.SaveChangesAsync();
 
-            return usuario;
+            return usuarioEvento;
         }
 
-        public void DeletarUsuarioAsync(Guid id)
+        public async Task<bool> DeletarUsuarioAsync(Guid id)
         {
-            var usuarioEvento = _context.Usuarios.FirstOrDefault(u => u.Id == id);
+
+            var usuarioEvento = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
 
             if (usuarioEvento == null)
-                return;
+                return false;
 
             _context.Usuarios.Remove(usuarioEvento);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
+            return true;
         }
 
-        public void AtualizarSenha(Guid id, UsuarioSenhaDTO usuarioSenhaDTO)
+        public async Task<bool> AtualizarSenha(Guid id, string novaSenhaHash)
         {
-            var usuario = _context.Usuarios.FirstOrDefault(u => u.Id == id);
+            var usuario = await _context.Usuarios.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
 
             if (usuario == null)
-                return;
+                return false;
 
-            usuario.SenhaHash = usuarioSenhaDTO.NovaSenha;
+            usuario.SenhaHash = novaSenhaHash;
 
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
+
+            return true;
         }
 
-        public Task<Usuario> BuscarEmail(string email)
+        public async Task<Usuario> BuscarEmail(string email)
         {
-            return _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email.Trim());
+
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email.Trim());
+
+            return usuario;
+
         }
     }
 }

@@ -23,16 +23,17 @@ namespace Visura.Application.UseCases.usuarios
             if (usuario == null)
                 throw new KeyNotFoundException("Usuário não encontrado.");
 
-            var verifyPassword = _passwordHasher.Verify(usuarioSenhaDTO.SenhaAtual, usuario.SenhaHash);
+            var senhaValida = _passwordHasher.Verify(usuarioSenhaDTO.SenhaAtual, usuario.SenhaHash);
 
-            if (!verifyPassword)
-                throw new Exception("Senha incorreta!");
+            if (!senhaValida)
+                throw new UnauthorizedAccessException("Senha atual incorreta.");
 
             var novaSenhaHash = _passwordHasher.Hash(usuarioSenhaDTO.NovaSenha);
 
-            usuarioSenhaDTO.NovaSenha = novaSenhaHash;
+            var senhaAtualizada = await _repository.AtualizarSenha(id, novaSenhaHash);
 
-            _repository.AtualizarSenha(id, usuarioSenhaDTO);
+            if (!senhaAtualizada)
+                throw new InvalidOperationException("Não foi possível atualizar a senha.");
         }
     }
 }

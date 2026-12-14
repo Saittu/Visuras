@@ -27,6 +27,9 @@ namespace Visura.Application.UseCases.usuarios
 
             var updatedUsuario = await _repository.AtualizarUsuarioAsync(id, usuario);
 
+            if(updatedUsuario == null)
+                throw new KeyNotFoundException("Usuário não encontrado.");
+
             return new UsuarioCriacaoDTO
             {
                 NomeUsuario = updatedUsuario.NomeUsuario,

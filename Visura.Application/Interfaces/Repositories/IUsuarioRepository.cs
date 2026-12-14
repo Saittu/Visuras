@@ -8,17 +8,15 @@ namespace Visura.Application.Interfaces
 {
     public interface IUsuarioRepository
     {
-        public Task<List<Usuario>> ObterTodosAsync();
-
         public Task<Usuario> ObterUsuario(Guid id);
 
         public Task<Usuario> CriarUsuarioAsync(Usuario usuario);
 
         public Task<Usuario> AtualizarUsuarioAsync(Guid id,Usuario usuario);
 
-        public void AtualizarSenha(Guid id, UsuarioSenhaDTO usuarioSenhaDTO);
+        public Task AtualizarSenha(Guid id, string novaSenhaHash);
 
-        public void DeletarUsuarioAsync(Guid id);
+        public Task<bool> DeletarUsuarioAsync(Guid id);
 
         public Task<Usuario> BuscarEmail(string email);
     }

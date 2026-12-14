@@ -14,9 +14,12 @@ namespace Visura.Application.UseCases.usuarios
             _repository = repository;
         }
 
-        public void DeleteUsuario(Guid id)
+        public async Task DeleteUsuario(Guid id)
         {
-            _repository.DeletarUsuarioAsync(id);
+            var deletado = await _repository.DeletarUsuarioAsync(id);
+
+            if (!deletado)
+                throw new KeyNotFoundException("Usuário não encontrado.");
         }
     }
 }
